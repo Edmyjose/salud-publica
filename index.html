@@ -223,6 +223,7 @@
         section {
             padding: 5.5rem 0;
             position: relative;
+            scroll-margin-top: 84px;
         }
 
         .section-alt {
@@ -311,6 +312,8 @@
             align-items: center;
             gap: 0.75rem;
             text-decoration: none;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .logo-img {
@@ -358,6 +361,7 @@
             text-decoration: none;
             font-size: 0.9rem;
             font-weight: 500;
+            white-space: nowrap;
             transition: color 0.25s ease;
         }
 
@@ -1155,7 +1159,7 @@
             }
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 1080px) {
             .navbar-nav {
                 display: none;
                 position: absolute;
@@ -1174,11 +1178,20 @@
             .navbar-toggle {
                 display: block;
             }
+        }
+
+        @media (max-width: 860px) {
             .pillars-grid,
             .saca-tabs,
             .saca-details-grid,
             .energy-rings-grid {
                 grid-template-columns: 1fr;
+            }
+            .network-flow {
+                flex-direction: column;
+            }
+            .network-arrow {
+                transform: rotate(90deg);
             }
             .hero {
                 padding: 8.5rem 0 4rem 0;
@@ -1542,7 +1555,7 @@
                 </div>
 
                 <!-- Panel A: Triaje y Consulta -->
-                <div id="panel-triaje" class="saca-panel active">
+                <div id="panel-triaje" class="saca-panel active" role="tabpanel">
                     <div class="workflow-steps">
                         <div class="workflow-step">
                             <div class="workflow-step-num">1</div>
@@ -1594,7 +1607,7 @@
                 </div>
 
                 <!-- Panel B: Dispensación en Farmacia -->
-                <div id="panel-farmacia" class="saca-panel">
+                <div id="panel-farmacia" class="saca-panel" role="tabpanel">
                     <div class="workflow-steps">
                         <div class="workflow-step">
                             <div class="workflow-step-num">1</div>
