@@ -2,28 +2,70 @@
 <html lang="es" prefix="og: https://ogp.me/ns#">
 
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({
-                'gtm.start':
-                    new Date().getTime(), event: 'gtm.js'
-            }); var f = d.getElementsByTagName(s)[0],
-                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-                    'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-WMCL6VWC');</script>
+    <!-- Owner / Admin Mode Detection (Excludes owner visits from GTM, GA4 & Visit Counter) -->
+    <script>
+        (function () {
+            var OWNER_KEY = 'saca_owner_mode';
+            try {
+                var params = new URLSearchParams(window.location.search);
+                var adminParam = params.get('admin');
+                if (adminParam === 'excluir' || adminParam === '1' || adminParam === 'true') {
+                    localStorage.setItem(OWNER_KEY, '1');
+                    params.delete('admin');
+                    if (window.history && window.history.replaceState) {
+                        var cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+                        window.history.replaceState({}, '', cleanUrl);
+                    }
+                } else if (adminParam === '0' || adminParam === 'false') {
+                    localStorage.removeItem(OWNER_KEY);
+                    params.delete('admin');
+                    if (window.history && window.history.replaceState) {
+                        var cleanUrl2 = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+                        window.history.replaceState({}, '', cleanUrl2);
+                    }
+                }
+                window.__SACA_IS_OWNER__ = localStorage.getItem(OWNER_KEY) === '1';
+            } catch (e) {
+                window.__SACA_IS_OWNER__ = false;
+            }
+            if (window.__SACA_IS_OWNER__) {
+                window['ga-disable-G-YZDT7QXWXX'] = true;
+            }
+        })();
+    </script>
+
+    <!-- Google Tag Manager (Skipped in Owner Mode) -->
+    <script>
+        if (!window.__SACA_IS_OWNER__) {
+            (function (w, d, s, l, i) {
+                w[l] = w[l] || []; w[l].push({
+                    'gtm.start': new Date().getTime(), event: 'gtm.js'
+                }); var f = d.getElementsByTagName(s)[0],
+                    j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+            })(window, document, 'script', 'dataLayer', 'GTM-WMCL6VWC');
+        }
+    </script>
     <!-- End Google Tag Manager -->
 
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX"></script>
+    <!-- Google Analytics 4 (Skipped in Owner Mode) -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-YZDT7QXWXX', {
-            page_title: 'Propuesta de Salud Pública (SACA) | EJS Studios',
-            page_location: window.location.href,
-            cookie_domain: 'ejsstudios.com'
-        });
+        if (!window.__SACA_IS_OWNER__) {
+            var gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX';
+            document.head.appendChild(gaScript);
+
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-YZDT7QXWXX', {
+                page_title: 'Propuesta de Salud Pública (SACA) | EJS Studios',
+                page_location: window.location.href,
+                cookie_domain: 'ejsstudios.com'
+            });
+        }
     </script>
 
     <meta charset="UTF-8">
@@ -1236,7 +1278,8 @@
             .reading-progress,
             .hero-buttons,
             .author-actions,
-            .saca-tabs {
+            .saca-tabs,
+            .owner-stats-widget {
                 display: none !important;
             }
             .saca-panel {
@@ -1262,6 +1305,124 @@
             p, li, .section-subtitle, .hero-subtitle {
                 color: #374151 !important;
             }
+        }
+
+        /* Owner-Only Visit Counter Widget */
+        .owner-stats-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1200;
+            width: 270px;
+            background: rgba(11, 15, 25, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            border-radius: 16px;
+            padding: 1rem 1.15rem;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 20px rgba(6, 182, 212, 0.15);
+            font-family: var(--font-body);
+            color: var(--text-main);
+        }
+
+        .owner-stats-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .owner-stats-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-green);
+        }
+
+        .owner-stats-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .owner-icon-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .owner-icon-btn:hover {
+            color: #ffffff;
+            border-color: var(--accent-cyan);
+            background: rgba(6, 182, 212, 0.15);
+        }
+
+        .owner-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.65rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .owner-stat-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 0.6rem 0.65rem;
+            text-align: center;
+        }
+
+        .owner-stat-val {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.15;
+        }
+
+        .owner-stat-val.cyan {
+            color: var(--accent-cyan);
+        }
+
+        .owner-stat-lbl {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+            line-height: 1.25;
+        }
+
+        .owner-stats-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .owner-exit-btn {
+            background: none;
+            border: none;
+            color: #f87171;
+            font-size: 0.7rem;
+            cursor: pointer;
+            text-decoration: underline;
+            padding: 0;
         }
     </style>
 </head>
@@ -2123,6 +2284,114 @@
                 }
             });
         }, { passive: true });
+
+        // Lightweight Visit Counter (Abacus API) + Owner-Only Dashboard
+        (function () {
+            const NS = 'ejsstudios-salud-publica-saca';
+            const KEY_TOTAL = 'total_visits';
+            const KEY_GDOCS = 'google_docs_visits';
+            const API_BASE = 'https://abacus.jasoncameron.dev';
+
+            async function callCounter(action, key) {
+                try {
+                    const res = await fetch(`${API_BASE}/${action}/${NS}/${key}`, { cache: 'no-store' });
+                    if (res.status === 404) return 0;
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    return typeof data.value === 'number' ? data.value : 0;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function isFromGoogleDocs() {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const utm = (params.get('utm_source') || '').toLowerCase();
+                    if (utm.includes('google_doc') || utm.includes('gdoc')) return true;
+                } catch (e) {}
+                const ref = (document.referrer || '').toLowerCase();
+                return ref.includes('docs.google.com');
+            }
+
+            async function refreshOwnerWidget() {
+                const totalEl = document.getElementById('ownerTotalVisits');
+                const gdocsEl = document.getElementById('ownerGdocsVisits');
+                if (totalEl) totalEl.textContent = '...';
+                if (gdocsEl) gdocsEl.textContent = '...';
+                const [total, gdocs] = await Promise.all([
+                    callCounter('get', KEY_TOTAL),
+                    callCounter('get', KEY_GDOCS)
+                ]);
+                if (totalEl) totalEl.textContent = total !== null ? total.toLocaleString('es-VE') : '—';
+                if (gdocsEl) gdocsEl.textContent = gdocs !== null ? gdocs.toLocaleString('es-VE') : '—';
+            }
+
+            function mountOwnerWidget() {
+                const widget = document.createElement('aside');
+                widget.className = 'owner-stats-widget';
+                widget.setAttribute('aria-label', 'Panel de visitas del propietario');
+                widget.innerHTML = `
+                    <div class="owner-stats-header">
+                        <span class="owner-stats-badge"><i class="fas fa-shield-halved"></i> Modo Propietario</span>
+                        <div class="owner-stats-actions">
+                            <button type="button" class="owner-icon-btn" id="ownerRefreshBtn" title="Actualizar conteo"><i class="fas fa-rotate-right"></i></button>
+                            <button type="button" class="owner-icon-btn" id="ownerCloseBtn" title="Ocultar panel"><i class="fas fa-xmark"></i></button>
+                        </div>
+                    </div>
+                    <div class="owner-stats-grid">
+                        <div class="owner-stat-box">
+                            <div class="owner-stat-val" id="ownerTotalVisits">...</div>
+                            <div class="owner-stat-lbl"><i class="fas fa-eye"></i> Visitas Totales</div>
+                        </div>
+                        <div class="owner-stat-box">
+                            <div class="owner-stat-val cyan" id="ownerGdocsVisits">...</div>
+                            <div class="owner-stat-lbl"><i class="fas fa-file-lines"></i> Google Docs</div>
+                        </div>
+                    </div>
+                    <div class="owner-stats-note">
+                        <span>Tus visitas NO se cuentan</span>
+                        <button type="button" class="owner-exit-btn" id="ownerExitBtn">Salir</button>
+                    </div>
+                `;
+                document.body.appendChild(widget);
+
+                document.getElementById('ownerRefreshBtn').addEventListener('click', refreshOwnerWidget);
+                document.getElementById('ownerCloseBtn').addEventListener('click', () => {
+                    widget.style.display = 'none';
+                });
+                document.getElementById('ownerExitBtn').addEventListener('click', () => {
+                    try { localStorage.removeItem('saca_owner_mode'); } catch (e) {}
+                    window.location.reload();
+                });
+
+                refreshOwnerWidget();
+            }
+
+            if (window.__SACA_IS_OWNER__) {
+                mountOwnerWidget();
+            } else {
+                // Count once per browser session for external visitors only
+                let alreadyCounted = false;
+                try {
+                    alreadyCounted = sessionStorage.getItem('saca_visit_counted') === '1';
+                } catch (e) {}
+
+                if (!alreadyCounted) {
+                    try { sessionStorage.setItem('saca_visit_counted', '1'); } catch (e) {}
+                    callCounter('hit', KEY_TOTAL);
+                    if (isFromGoogleDocs()) {
+                        callCounter('hit', KEY_GDOCS);
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'google_docs_referral', {
+                                event_category: 'Acquisition',
+                                event_label: 'Google Docs Link'
+                            });
+                        }
+                    }
+                }
+            }
+        })();
     </script>
 </body>
 
