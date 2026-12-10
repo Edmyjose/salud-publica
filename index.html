@@ -29,14 +29,17 @@
                 window.__SACA_IS_OWNER__ = false;
             }
             if (window.__SACA_IS_OWNER__) {
-                window['ga-disable-G-YZDT7QXWXX'] = true;
+                window['ga-disable-G-ZNYRFJVTDC'] = true;
+                window.gtag = function () {};
             }
         })();
     </script>
 
-    <!-- Google Tag Manager (Skipped in Owner Mode) -->
+    <!-- Google Tag Manager Master Container (Skipped in Owner Mode; manages GA4 G-ZNYRFJVTDC) -->
     <script>
         if (!window.__SACA_IS_OWNER__) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = window.gtag || function () { dataLayer.push(arguments); };
             (function (w, d, s, l, i) {
                 w[l] = w[l] || []; w[l].push({
                     'gtm.start': new Date().getTime(), event: 'gtm.js'
@@ -47,26 +50,6 @@
         }
     </script>
     <!-- End Google Tag Manager -->
-
-    <!-- Google Analytics 4 (Skipped in Owner Mode) -->
-    <script>
-        if (!window.__SACA_IS_OWNER__) {
-            var gaScript = document.createElement('script');
-            gaScript.async = true;
-            gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-YZDT7QXWXX';
-            document.head.appendChild(gaScript);
-
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            window.gtag = gtag;
-            gtag('js', new Date());
-            gtag('config', 'G-YZDT7QXWXX', {
-                page_title: 'Propuesta de Salud Pública (SACA) | EJS Studios',
-                page_location: window.location.href,
-                cookie_domain: 'ejsstudios.com'
-            });
-        }
-    </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
